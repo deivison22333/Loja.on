@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VNI STORE | Blox Fruits</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#020617;color:#e5e7eb}
+header{padding:15px;border-bottom:1px solid #1f2933;display:flex;gap:15px}
+.logo{font-weight:900;color:#00c8ff;font-size:20px}
+.grid{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card{background:#0b1220;border:1px solid #1f2933;border-radius:12px;padding:12px}
+.card img{width:100%;border-radius:8px}
+.card h3{font-size:14px}
+.price{color:#22c55e;font-size:18px;font-weight:bold}
+button{width:100%;padding:10px;margin-top:10px;border:none;border-radius:8px;background:#00c8ff;font-weight:bold;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VNI STORE</div>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <img src="IMG_20260121_001647.png">
+    <h3>🔥 CDK + LVL MAX + GODHUMAN</h3>
+    <div class="price">R$ 24,99</div>
+    <button onclick="comprar('CDK + LVL MAX + GODHUMAN','24,99')">Comprar</button>
+  </div>
+
+  <div class="card">
+    <img src="IMG_20260121_001647.png">
+    <h3>🍎 Buddha no Inventário</h3>
+    <div class="price">R$ 8,94</div>
+    <button onclick="comprar('Buddha no Inventário','8,94')">Comprar</button>
+  </div>
+
+</div>
+
+<script>
+function comprar(produto, valor){
+  localStorage.setItem("produto", produto);
+  localStorage.setItem("valor", valor);
+  window.location.href = "cart.html";
+}
+</script>
+
+</body>
+</html>
+
+<!-- ❄️ Efeito de Neve -->
+<script>
+  const snowContainer = document.createElement("div");
+  snowContainer.style.position = "fixed";
+  snowContainer.style.top = "0";
+  snowContainer.style.left = "0";
+  snowContainer.style.width = "100%";
+  snowContainer.style.height = "100%";
+  snowContainer.style.pointerEvents = "none";
+  snowContainer.style.overflow = "hidden";
+  snowContainer.style.zIndex = "9999";
+  document.body.appendChild(snowContainer);
+
+  function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.innerHTML = "❄";
+    snowflake.style.position = "absolute";
+    snowflake.style.top = "-10px";
+    snowflake.style.left = Math.random() * window.innerWidth + "px";
+    snowflake.style.fontSize = Math.random() * 8 + 10 + "px";
+    snowflake.style.opacity = Math.random();
+    snowflake.style.color = "white";
+    snowflake.style.transition = "transform 10s linear, opacity 10s";
+
+    snowContainer.appendChild(snowflake);
+
+    setTimeout(() => {
+      snowflake.style.transform =
+        "translateY(" + window.innerHeight + "px)";
+      snowflake.style.opacity = "0";
+    }, 100);
+
+    setTimeout(() => {
+      snowflake.remove();
+    }, 10000);
+  }
+
+  setInterval(createSnowflake, 300);
+</script>
